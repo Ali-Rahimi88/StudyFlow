@@ -627,3 +627,31 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   transform: translateX(-50%);
   width: 220px;
 }
+
+/* ─── Timer inner position fix (overrides previous bad fix) ─── */
+.timer-inner {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  transform: none;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .timer-center-card {
+    padding: 24px 16px;
+  }
+  .timer-ring-wrap {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+  }
+  .timer-ring-svg {
+    width: 200px;
+    height: 200px;
+  }
+}
