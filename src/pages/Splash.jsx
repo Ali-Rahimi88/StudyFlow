@@ -23,16 +23,17 @@ export default function Splash() {
 
   return (
     <div className="landing">
+
       {/* Nav */}
       <nav className="landing-nav">
         <div className="landing-logo">
-          <div className="landing-logo-circle">SF</div>
+          <img src="/logo.png" alt="StudyFlow" style={{ width: 36, height: 36, borderRadius: '50%' }} onError={e => { e.target.style.display='none' }} />
           <span className="landing-logo-name">StudyFlow</span>
         </div>
         <div className="landing-nav-links">
           <a className="landing-nav-link" href="#features">Features</a>
-          <a className="landing-nav-link" href="#about">About</a>
-          <a className="landing-nav-link" href="#team">Team</a>
+          <a className="landing-nav-link landing-nav-link-hide" href="#about">About</a>
+          <a className="landing-nav-link landing-nav-link-hide" href="#team">Team</a>
           <button className="btn-primary" onClick={go}>Open App →</button>
         </div>
       </nav>
@@ -54,9 +55,9 @@ export default function Splash() {
         <p className="section-sub">Three powerful tools, one seamless experience.</p>
         <div className="features-grid">
           {[
-            { icon: '🎯', bg: 'var(--purple-dim)', title: 'Focus Mode', desc: 'Blocks distracting apps like Instagram, YouTube, and TikTok. Activates a Pomodoro-style timer so you can actually get work done.' },
-            { icon: '📋', bg: 'var(--green-dim)',  title: 'Task Planner', desc: 'Organizes your day by priority so overwhelmed students always know exactly where to start — no more staring at a blank page.' },
-            { icon: '🔥', bg: 'var(--red-dim)',    title: 'Streak Tracker', desc: 'Tracks your daily study consistency and keeps you motivated to show up every single day, even when you don\'t feel like it.' },
+            { icon: '🎯', bg: 'var(--purple-dim)', title: 'Focus Mode',     desc: 'Blocks distracting apps like Instagram, YouTube, and TikTok. Activates a Pomodoro-style timer so you can actually get work done.' },
+            { icon: '📋', bg: 'var(--green-dim)',  title: 'Task Planner',   desc: 'Organizes your day by priority so overwhelmed students always know exactly where to start — no more staring at a blank page.' },
+            { icon: '🔥', bg: 'var(--red-dim)',    title: 'Streak Tracker', desc: "Tracks your daily study consistency and keeps you motivated to show up every single day, even when you don't feel like it." },
           ].map((f, i) => (
             <div key={i} className="feature-card">
               <div className="feature-card-icon" style={{ background: f.bg }}>{f.icon}</div>
@@ -68,37 +69,37 @@ export default function Splash() {
       </section>
 
       {/* Stats */}
-      <section style={{ padding: '0 60px 80px', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 24 }}>
+      <section className="landing-stats-section">
         {[
           { val: '25min', label: 'Default Pomodoro session', icon: '⏱' },
-          { val: '3',     label: 'Core features, one app',  icon: '⚡' },
-          { val: '100%',  label: 'Free, no account needed', icon: '🎁' },
+          { val: '3',     label: 'Core features, one app',   icon: '⚡' },
+          { val: '100%',  label: 'Free, no account needed',  icon: '🎁' },
         ].map((s, i) => (
-          <div key={i} className="card" style={{ textAlign: 'center', padding: 28 }}>
+          <div key={i} className="card landing-stat-card">
             <div style={{ fontSize: 32, marginBottom: 8 }}>{s.icon}</div>
-            <div style={{ fontSize: 36, fontWeight: 800, color: 'var(--purple)' }}>{s.val}</div>
+            <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--purple)' }}>{s.val}</div>
             <div style={{ fontSize: 13, color: 'var(--text-sec)', marginTop: 4 }}>{s.label}</div>
           </div>
         ))}
       </section>
 
       {/* About */}
-      <section id="about" style={{ padding: '80px 60px', background: 'var(--bg-card)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <div style={{ fontSize: 13, color: 'var(--purple)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 12, textAlign: 'center' }}>About</div>
-          <h2 style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-1px', textAlign: 'center', marginBottom: 16 }}>Why we built StudyFlow</h2>
-          <p style={{ fontSize: 16, color: 'var(--text-sec)', lineHeight: 1.8, textAlign: 'center', maxWidth: 660, margin: '0 auto 56px' }}>
+      <section id="about" className="landing-about-section">
+        <div className="landing-section-inner">
+          <div className="landing-eyebrow">About</div>
+          <h2 className="landing-section-title">Why we built StudyFlow</h2>
+          <p className="landing-section-sub">
             We built StudyFlow because we lived the problem ourselves — endless scrolling, missed deadlines, and the guilt of wasted study sessions. No existing app solved it the right way. So we built one.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 48 }}>
+          <div className="landing-tech-grid">
             {[
-              { icon: '⚛️', title: 'React + Vite', desc: 'Modern component-based architecture with React Router v6 for seamless client-side navigation.' },
-              { icon: '💾', title: 'localStorage Only', desc: 'No backend, no database, no tracking. All data lives entirely in your browser.' },
-              { icon: '🎨', title: 'Custom Design', desc: 'No UI library. Every style written from scratch with CSS variables and a unified dark theme.' },
+              { icon: '⚛️', title: 'React + Vite',       desc: 'Modern component-based architecture with React Router v6 for seamless client-side navigation.' },
+              { icon: '💾', title: 'localStorage Only',  desc: 'No backend, no database, no tracking. All data lives entirely in your browser.' },
+              { icon: '🎨', title: 'Custom Design',      desc: 'No UI library. Every style written from scratch with CSS variables and a unified dark theme.' },
               { icon: '🚀', title: 'Deployed on Render', desc: 'Static site deployment with automatic builds on every GitHub push.' },
             ].map((item, i) => (
-              <div key={i} style={{ display: 'flex', gap: 14, padding: 20, background: 'var(--bg)', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
+              <div key={i} className="landing-tech-item">
                 <div style={{ fontSize: 28, flexShrink: 0 }}>{item.icon}</div>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 6 }}>{item.title}</div>
@@ -108,7 +109,7 @@ export default function Splash() {
             ))}
           </div>
 
-          <div style={{ background: 'var(--purple-dim)', border: '1px solid rgba(108,99,255,0.3)', borderRadius: 'var(--radius)', padding: '24px 28px', textAlign: 'center' }}>
+          <div className="landing-uni-card">
             <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--purple)', marginBottom: 8 }}>University of Europe for Applied Sciences</div>
             <div style={{ fontSize: 14, color: 'var(--text-sec)', lineHeight: 1.7 }}>
               Digital Work — Semester 4 · Prof. Dr. Lauritz Lipp<br />
@@ -119,13 +120,13 @@ export default function Splash() {
       </section>
 
       {/* Team */}
-      <section id="team" style={{ padding: '80px 60px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <div style={{ fontSize: 13, color: 'var(--purple)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: 12, textAlign: 'center' }}>The People</div>
-          <h2 style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-1px', textAlign: 'center', marginBottom: 16 }}>Meet the Team</h2>
-          <p style={{ fontSize: 16, color: 'var(--text-sec)', lineHeight: 1.8, textAlign: 'center', marginBottom: 56 }}>Two students who turned a personal problem into a working product.</p>
+      <section id="team" className="landing-team-section">
+        <div className="landing-section-inner">
+          <div className="landing-eyebrow">The People</div>
+          <h2 className="landing-section-title">Meet the Team</h2>
+          <p className="landing-section-sub">Two students who turned a personal problem into a working product.</p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+          <div className="landing-team-grid">
             {TEAM.map((member, i) => (
               <div key={i} className="landing-team-card">
                 <div className="landing-team-photo-wrap">
@@ -155,27 +156,12 @@ export default function Splash() {
 
       <footer className="landing-footer">
         <span>© 2025 StudyFlow — University of Europe for Applied Sciences</span>
-        <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <span
-            style={{ cursor: 'pointer', color: 'var(--text-muted)', transition: 'color 0.2s' }}
-            onMouseEnter={e => e.target.style.color='var(--purple)'}
-            onMouseLeave={e => e.target.style.color='var(--text-muted)'}
-            onClick={() => navigate('/privacy')}
-          >Privacy Policy</span>
+        <div className="landing-footer-links">
+          <span className="landing-footer-link" onClick={() => navigate('/privacy')}>Privacy Policy</span>
           <span style={{ color: 'var(--border)' }}>·</span>
-          <span
-            style={{ cursor: 'pointer', color: 'var(--text-muted)', transition: 'color 0.2s' }}
-            onMouseEnter={e => e.target.style.color='var(--purple)'}
-            onMouseLeave={e => e.target.style.color='var(--text-muted)'}
-            onClick={() => navigate('/terms')}
-          >Terms of Use</span>
+          <span className="landing-footer-link" onClick={() => navigate('/terms')}>Terms of Use</span>
           <span style={{ color: 'var(--border)' }}>·</span>
-          <span
-            style={{ cursor: 'pointer', color: 'var(--text-muted)', transition: 'color 0.2s' }}
-            onMouseEnter={e => e.target.style.color='var(--purple)'}
-            onMouseLeave={e => e.target.style.color='var(--text-muted)'}
-            onClick={() => navigate('/imprint')}
-          >Imprint</span>
+          <span className="landing-footer-link" onClick={() => navigate('/imprint')}>Imprint</span>
         </div>
       </footer>
     </div>
