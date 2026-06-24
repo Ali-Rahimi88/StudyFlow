@@ -590,3 +590,40 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   .duration-grid { grid-template-columns: 1fr 1fr; }
   .landing-section-title { font-size: 22px; }
 }
+
+/* ─── Sidebar session lock overlay ──────────────────────────── */
+.sidebar-session-lock {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  z-index: 201;
+  cursor: pointer;
+  background: rgba(10,10,20,0.75);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hide sidebar lock overlay on mobile — sidebar not visible anyway */
+@media (max-width: 900px) {
+  .sidebar-session-lock { display: none; }
+}
+
+/* ─── Timer centering fix ────────────────────────────────────── */
+.timer-ring-wrap {
+  margin-left: auto;
+  margin-right: auto;
+}
+.timer-ring-svg {
+  display: block;
+  margin: 0 auto;
+}
+.timer-inner {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+}
