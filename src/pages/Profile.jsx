@@ -2,18 +2,45 @@ import { useNavigate } from 'react-router-dom'
 import AppLayout from '../components/AppLayout'
 import { useApp } from '../context/AppContext'
 
+const LEVEL_TITLES = [
+  'Beginner',
+  'Focused Learner',
+  'Study Starter',
+  'Task Master',
+  'Consistent Achiever',
+  'Deep Worker',
+  'Focus Expert',
+  'Streak Champion',
+  'Study Warrior',
+  'Knowledge Seeker',
+  'Elite Scholar',
+  'Focus Master',
+  'Grand Scholar',
+  'Study Legend',
+  'Ultimate Achiever',
+]
+
+function getLevel(totalHours) {
+  const level   = Math.floor(totalHours / 10) + 1
+  const xp      = Math.round((totalHours % 10) * 10) / 10
+  const xpMax   = 10
+  const xpPct   = Math.round((xp / xpMax) * 100)
+  const title   = LEVEL_TITLES[Math.min(level - 1, LEVEL_TITLES.length - 1)]
+  return { level, xp, xpMax, xpPct, title }
+}
+
 export default function Profile() {
   const navigate = useNavigate()
   const { streak, totalHours, profile } = useApp()
-  const xp = 128; const xpMax = 150
-  const xpPct = Math.round((xp / xpMax) * 100)
+  const { level, xp, xpMax, xpPct, title } = getLevel(totalHours)
 
   const MENU = [
-    { icon: '✏️', label: 'Edit Profile',   sub: 'Update name, photo and major',  action: () => navigate('/edit-profile') },
-    { icon: '⭐', label: 'My Goals',        sub: 'Set and track study goals',     action: () => navigate('/goals') },
-    { icon: '👥', label: 'Study Groups',   sub: 'Collaborate with classmates',   action: () => navigate('/study-groups') },
-    { icon: '⚙️', label: 'Settings',        sub: 'App preferences',               action: () => navigate('/settings') },
-    { icon: '❓', label: 'Help & Support', sub: 'FAQ and contact',               action: () => navigate('/help') },
+    { icon: '✏️', label: 'Edit Profile',    sub: 'Update name, photo and major',  action: () => navigate('/edit-profile') },
+    { icon: '⭐', label: 'My Goals',         sub: 'Set and track study goals',     action: () => navigate('/goals') },
+    { icon: '👥', label: 'Study Groups',    sub: 'Collaborate with classmates',   action: () => navigate('/study-groups') },
+    { icon: '⚙️', label: 'Settings',         sub: 'App preferences',               action: () => navigate('/settings') },
+    { icon: '❓', label: 'Help & Support',  sub: 'FAQ and contact',               action: () => navigate('/help') },
+    { icon: 'ℹ️', label: 'About StudyFlow', sub: 'Our mission and team',          action: () => navigate('/about') },
   ]
 
   return (
@@ -35,13 +62,16 @@ export default function Profile() {
             </div>
             <div className="profile-name">{profile?.name || 'Guest'}</div>
             <div className="profile-major">{profile?.major || 'Student'}</div>
-            <span className="badge badge-purple">🏆 Level 12 Focus Master</span>
+            <span className="badge badge-purple">🏆 Level {level} {title}</span>
 
             <div style={{ width: '100%', marginTop: 20 }}>
               <div className="level-progress-label">
-                <span>Progress to Level 13</span><span>{xp}h / {xpMax}h</span>
+                <span>Progress to Level {level + 1}</span>
+                <span>{xp}h / {xpMax}h</span>
               </div>
-              <div className="progress-bar"><div className="progress-fill" style={{ width: `${xpPct}%` }} /></div>
+              <div className="progress-bar">
+                <div className="progress-fill" style={{ width: `${xpPct}%` }} />
+              </div>
             </div>
 
             <div className="profile-stats-row">

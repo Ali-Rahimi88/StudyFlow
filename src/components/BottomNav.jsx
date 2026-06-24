@@ -13,12 +13,21 @@ const ACCOUNT_NAV = [
   { path: '/settings', label: 'Settings', icon: '⚙️' },
 ]
 
-export default function Sidebar({ open, onClose }) {
-  const navigate = useNavigate()
+export default function Sidebar({ open, onClose, locked }) {
+  const navigate   = useNavigate()
   const { pathname } = useLocation()
-  const { streak, profile } = useApp()
+  const { streak, profile, timerRunning, timerPaused, timerSecs, timerDur } = useApp()
 
-  const go = (path) => { navigate(path); onClose() }
+  const sessionActive = timerRunning || timerPaused
+
+  const go = (path) => {
+    if (locked) return
+    navigate(path)
+    onClose()
+  }
+
+  const mins = String(Math.floor(timerSecs / 60)).padStart(2, '0')
+  const ss   = String(timerSecs % 60).padStart(2, '0')
 
   return (
     <>
@@ -29,6 +38,15 @@ export default function Sidebar({ open, onClose }) {
           <span className="sidebar-logo-name">StudyFlow</span>
         </div>
 
+        {/* Session indicator in sidebar */}
+        {sessionActive && (
+          <div style={{ margin: '8px 12px', padding: '10px 14px', background: 'var(--red-dim)', border: '1px solid rgba(255,107,107,0.3)', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: 'var(--red)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 4 }}>🔒 Focus Active</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--red)', letterSpacing: '-1px' }}>{mins}:{ss}</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>Navigation locked</div>
+          </div>
+        )}
+
         <nav className="sidebar-nav">
           <div className="sidebar-nav-label">Menu</div>
           {NAV.map(item => (
@@ -36,9 +54,11 @@ export default function Sidebar({ open, onClose }) {
               key={item.path}
               className={`nav-link ${pathname === item.path ? 'active' : ''}`}
               onClick={() => go(item.path)}
+              style={{ opacity: locked && item.path !== '/focus' ? 0.35 : 1, cursor: locked && item.path !== '/focus' ? 'not-allowed' : 'pointer' }}
             >
               <span className="nav-link-icon">{item.icon}</span>
               {item.label}
+              {locked && item.path !== '/focus' && <span style={{ marginLeft: 'auto', fontSize: 12 }}>🔒</span>}
             </button>
           ))}
 
@@ -48,20 +68,19 @@ export default function Sidebar({ open, onClose }) {
               key={item.path}
               className={`nav-link ${pathname === item.path ? 'active' : ''}`}
               onClick={() => go(item.path)}
+              style={{ opacity: locked ? 0.35 : 1, cursor: locked ? 'not-allowed' : 'pointer' }}
             >
               <span className="nav-link-icon">{item.icon}</span>
               {item.label}
+              {locked && <span style={{ marginLeft: 'auto', fontSize: 12 }}>🔒</span>}
             </button>
           ))}
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-user" onClick={() => go('/profile')}>
+          <div className="sidebar-user" onClick={() => go('/profile')} style={{ opacity: locked ? 0.35 : 1, cursor: locked ? 'not-allowed' : 'pointer' }}>
             <div className="sidebar-avatar">
-              {profile?.photo
-                ? <img src={profile.photo} alt="avatar" />
-                : '👤'
-              }
+              {profile?.photo ? <img src={profile.photo} alt="avatar" /> : '👤'}
             </div>
             <div className="sidebar-user-info">
               <div className="sidebar-user-name">{profile?.name || 'Guest'}</div>

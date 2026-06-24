@@ -20,7 +20,7 @@ export default function Setup() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <div style={{ width: '100%', maxWidth: 440 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 40 }}>
-          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--purple-dim)', border: '2px solid var(--purple)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 800, color: 'var(--purple)' }}>SF</div>
+          <img src="/logo.png" alt="StudyFlow" style={{ width: 44, height: 44, borderRadius: '50%' }} />
           <span style={{ fontSize: 22, fontWeight: 800 }}>StudyFlow</span>
         </div>
         <div className="card" style={{ padding: 32 }}>

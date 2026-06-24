@@ -11,12 +11,30 @@ export default function StudyGroups() {
   const [showModal, setShowModal] = useState(false)
   const [groupName, setGroupName] = useState('')
   const [subject, setSubject]     = useState('General')
+  const [invite, setInvite]       = useState('')
+  const [invited, setInvited]     = useState([])
   const [error, setError]         = useState('')
+
+  const addInvite = () => {
+    const val = invite.trim()
+    if (!val) return
+    if (invited.includes(val)) { setInvite(''); return }
+    setInvited(prev => [...prev, val])
+    setInvite('')
+  }
+
+  const handleInviteKey = (e) => {
+    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addInvite() }
+  }
 
   const handleAdd = () => {
     if (!groupName.trim()) { setError('Group name is required.'); return }
-    addGroup(groupName.trim(), subject)
-    setGroupName(''); setSubject('General'); setError(''); setShowModal(false)
+    addGroup(groupName.trim(), subject, invited)
+    setGroupName(''); setSubject('General'); setInvite(''); setInvited([]); setError(''); setShowModal(false)
+  }
+
+  const closeModal = () => {
+    setShowModal(false); setGroupName(''); setSubject('General'); setInvite(''); setInvited([]); setError('')
   }
 
   return (
@@ -78,18 +96,66 @@ export default function StudyGroups() {
       )}
 
       {showModal && (
-        <div className="modal-overlay" onClick={() => setShowModal(false)}>
+        <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-box" onClick={e => e.stopPropagation()}>
             <div className="modal-title">Create Study Group</div>
+
             <label style={{ fontSize: 13, color: 'var(--text-sec)', fontWeight: 600, display: 'block', marginBottom: 6 }}>Group Name</label>
-            <input className="modal-input" placeholder="e.g. Statistics Study Squad" value={groupName} onChange={e => { setGroupName(e.target.value); setError('') }} onKeyDown={e => e.key === 'Enter' && handleAdd()} autoFocus />
+            <input
+              className="modal-input"
+              placeholder="e.g. Statistics Study Squad"
+              value={groupName}
+              onChange={e => { setGroupName(e.target.value); setError('') }}
+              autoFocus
+            />
+
             <label style={{ fontSize: 13, color: 'var(--text-sec)', fontWeight: 600, display: 'block', marginBottom: 6 }}>Subject</label>
-            <select className="modal-input" value={subject} onChange={e => setSubject(e.target.value)} style={{ marginBottom: 8 }}>
+            <select className="modal-input" value={subject} onChange={e => setSubject(e.target.value)} style={{ marginBottom: 16 }}>
               {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
+
+            <label style={{ fontSize: 13, color: 'var(--text-sec)', fontWeight: 600, display: 'block', marginBottom: 6 }}>
+              Invite Members <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
+            </label>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+              <input
+                className="modal-input"
+                placeholder="e.g. student@ue-germany.de"
+                value={invite}
+                onChange={e => setInvite(e.target.value)}
+                onKeyDown={handleInviteKey}
+                style={{ marginBottom: 0, flex: 1 }}
+              />
+              <button
+                className="btn-secondary"
+                style={{ padding: '0 16px', flexShrink: 0 }}
+                onClick={addInvite}
+              >
+                Add
+              </button>
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 10 }}>
+              Press Enter or comma after each email, or click Add
+            </div>
+
+            {invited.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16, padding: 10, background: 'var(--bg)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
+                {invited.map((email, i) => (
+                  <span key={i} style={{ fontSize: 12, background: 'var(--purple-dim)', border: '1px solid rgba(108,99,255,0.3)', borderRadius: 20, padding: '4px 10px', color: 'var(--purple)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    {email}
+                    <span
+                      style={{ cursor: 'pointer', fontWeight: 700, fontSize: 14, lineHeight: 1 }}
+                      onClick={() => setInvited(prev => prev.filter((_, j) => j !== i))}
+                    >×</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
             {error && <div style={{ fontSize: 13, color: 'var(--red)', marginBottom: 12 }}>{error}</div>}
+
             <div className="modal-actions">
-              <button className="btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
+              <button className="btn-secondary" onClick={closeModal}>Cancel</button>
               <button className="btn-primary" onClick={handleAdd}>Create Group</button>
             </div>
           </div>

@@ -297,3 +297,127 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   .focus-hero{padding:20px}
   .focus-hero h2{font-size:18px}
 }
+
+/* ─── Team cards (landing) ───────────────────────────────────── */
+.landing-team-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 32px 28px;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.landing-team-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--purple);
+  box-shadow: 0 20px 40px rgba(108,99,255,0.15);
+}
+.landing-team-photo-wrap {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  border: 3px solid var(--purple);
+  overflow: hidden;
+  position: relative;
+  background: var(--purple-dim);
+}
+.landing-team-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.landing-team-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: absolute;
+  top: 0; left: 0;
+}
+.landing-team-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+.landing-team-role {
+  font-size: 13px;
+  color: var(--purple);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.landing-team-desc {
+  font-size: 14px;
+  color: var(--text-sec);
+  line-height: 1.7;
+}
+
+/* ─── Team cards (app About page) ───────────────────────────── */
+.about-team-card {
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.about-team-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 16px 32px rgba(108,99,255,0.12);
+}
+.about-avatar-wrap {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  border: 3px solid var(--purple);
+  overflow: hidden;
+  position: relative;
+  background: var(--purple-dim);
+}
+.about-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-avatar-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  position: absolute;
+  top: 0; left: 0;
+}
+.about-member-name {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.about-member-role {
+  font-size: 12px;
+  color: var(--purple);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+.about-member-desc {
+  font-size: 13px;
+  color: var(--text-sec);
+  line-height: 1.7;
+}
+
+/* ─── Responsive team ────────────────────────────────────────── */
+@media(max-width:900px) {
+  #team > div > div:last-child,
+  #about > div > div:nth-child(3) {
+    grid-template-columns: 1fr;
+  }
+}

@@ -64,6 +64,24 @@ export default function Settings() {
               </div>
             </div>
           </div>
+
+          <div>
+            <div className="settings-section-title">Legal</div>
+            <div className="settings-card">
+              <div className="settings-row" style={{ cursor: 'pointer' }} onClick={() => navigate('/app-privacy')}>
+                <div className="settings-row-left"><span className="settings-icon">🔏</span><span className="settings-label">Privacy Policy</span></div>
+                <span className="settings-value">›</span>
+              </div>
+              <div className="settings-row" style={{ cursor: 'pointer' }} onClick={() => navigate('/app-terms')}>
+                <div className="settings-row-left"><span className="settings-icon">📄</span><span className="settings-label">Terms of Use</span></div>
+                <span className="settings-value">›</span>
+              </div>
+              <div className="settings-row" style={{ cursor: 'pointer' }} onClick={() => navigate('/app-imprint')}>
+                <div className="settings-row-left"><span className="settings-icon">🏛</span><span className="settings-label">Imprint</span></div>
+                <span className="settings-value">›</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
