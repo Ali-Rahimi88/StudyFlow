@@ -31,7 +31,7 @@ Built as the final project for the Digital Work course (Semester 4) at the Unive
 
 ## Team
 
-- **John Easy** — Co-Founder & Developer: web app development (React, routing, state, UI, deployment)
+- **Ali Akbar Rahimi** — Co-Founder & Developer: web app development (React, routing, state, UI, deployment)
 - **Sayed Sayedi** — Co-Founder & Designer: product design, Figma prototype, user journey/persona, FrameVR booth
 
 ## Status
