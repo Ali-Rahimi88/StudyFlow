@@ -1,62 +1,43 @@
-# 📚 StudyFlow
+# StudyFlow
 
-[![Live Demo](https://shields.io)](https://onrender.com)
-[![License: MIT](https://shields.io)](https://opensource.org)
+Study smarter. Stay consistent.
 
-**StudyFlow** is a full-stack student productivity and workflow management web application. It is designed to help students overcome academic decision fatigue, stay organized, and build highly efficient study habits. 
+StudyFlow is a browser-based productivity app for students. It combines a task planner, a Pomodoro-style focus timer, and a daily streak tracker in one place. All data is stored locally in the browser — there is no backend or database.
 
-🚀 **Live Deployment:** [https://onrender.com]([https://onrender.com](https://studyflow-wt7f.onrender.com/))
+Live app: https://studyflow-wt7f.onrender.com/
 
----
+## Features
 
-## ✨ Features
+- **Task Planner** — organize tasks by priority
+- **Focus Mode** — Pomodoro-style timer (default 25 min) to run distraction-free study sessions
+- **Streak Tracker** — tracks daily study consistency and current/best streak
+- **Stats** — weekly study hours and completion rate, calculated from local activity logs
 
-- **🎯 Task & Assignment Management:** Effortlessly create, track, and filter upcoming homework, exams, and projects.
-- **⏱️ Integrated Pomodoro Timer:** Keep focus sharp with customizable study blocks and break intervals.
-- **📊 Analytics Dashboard:** Visualize your real-time study habits, hours completed, and subject breakdowns.
-- **🔐 Secure Authentication:** User sign-ups and logins to maintain personalized user data and private workflows.
+## Tech Stack
 
----
+- React
+- Vite
+- React Router v6
+- CSS (custom, no UI library)
+- Deployed on Render (static site, automatic build on every push)
 
-## 🛠️ Tech Stack
+## Data & Privacy
 
-- **Frontend:** React.js / Next.js / HTML5 & Tailwind CSS]
-- **Database:** locale storage
-- **Hosting/Deployment:** [Render](https://render.com)
+All data (name, tasks, goals, study groups, preferences, activity log, streak) is stored exclusively in the browser's `localStorage`. Nothing is sent to a server. See the in-app Privacy Policy and Terms of Use for details.
 
----
+## Project Context
 
-## 🚀 Getting Started
+Built as the final project for the Digital Work course (Semester 4) at the University of Europe for Applied Sciences, under Prof. Dr. Lauritz Lipp. The project included user research, Figma prototyping, web development, and a VR trade show booth in FrameVR.
 
-Follow these instructions to set up and run a copy of the project locally for development or testing purposes.
+## Team
 
-### Prerequisites
+- **John Easy** — Co-Founder & Developer: web app development (React, routing, state, UI, deployment)
+- **Sayed Sayedi** — Co-Founder & Designer: product design, Figma prototype, user journey/persona, FrameVR booth
 
-Make sure you have the following installed on your machine:
-- **Node.js** (v18.x or higher recommended)
-- **NPM** or **Yarn**
----
+## Status
 
-## 📦 Deployment on Render
+Academic project, not a commercial product. Provided as-is.
 
-This application is configured for seamless deployment on **Render**. 
+## License
 
-1. Connect your GitHub repository to your Render account.
-2. Create a new **Web Service**.
-3. Set your **Build Command** (e.g., `npm run build` or `npm install`).
-4. Set your **Start Command** (e.g., `node server.js` or `npm start`).
-5. Under **Environment Variables**, copy and paste all keys from your local `.env` file.
-
----
-
-## 🤝 Contributing
-
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. 
-
-1. **Fork** the Project.
-2. Create your **Feature Branch** (`git checkout -b feature/AmazingFeature`).
-3. **Commit** your Changes (`git commit -m 'Add some AmazingFeature'`).
-4. **Push** to the Branch (`git push origin feature/AmazingFeature`).
-5. Open a **Pull Request**.
-
----
+Not specified.
